@@ -1,0 +1,44 @@
+name: EchoVerse CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install core dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi pydantic python-dotenv apscheduler langchain
+
+      - name: Lint with flake8
+        run: |
+          pip install flake8
+          flake8 app/ --max-line-length=120 --ignore=E501,W503,E402 --exclude=__pycache__ || true
+
+      - name: Check imports resolve
+        run: |
+          python -c "from app.models import UserProfile; print('✓ models OK')"
+          python -c "from app.emotion_mapper import map_emotion_to_style; print('✓ emotion_mapper OK')"
+          python -c "from app.chapter_manager import get_next_chapter; print('✓ chapter_manager OK')"
+
+      - name: Validate FastAPI app structure
+        run: |
+          pip install fastapi uvicorn
+          python -c "
+          import sys; sys.path.insert(0,'app')
+          from models import UserProfile
+          from emotion_mapper import map_emotion_to_style
+          print('✓ EchoVerse app structure valid')
+          "

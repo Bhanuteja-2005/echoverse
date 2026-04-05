@@ -1,0 +1,28 @@
+# Core
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+
+# LLM & LangChain
+langchain
+langchain-google-genai
+langsmith
+
+# Embeddings & Vector DB
+sentence-transformers
+faiss-cpu
+
+# ML / NLP
+transformers
+torch
+
+# Scheduling
+apscheduler
+
+# Frontend
+streamlit
+requests
+
+# Evaluation
+ragas

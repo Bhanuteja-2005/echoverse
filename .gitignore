@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+*.env
+
+# Data & Models
+app/data/faiss.index
+app/data/memory_store.json
+app/data/user_profiles.json
+app/data/chapters.json
+app/data/models/*.zip
+app/data/metrics/evaluations.npz
+app/kernels/*.bsp
+app/kernels/*.tls
+app/kernels/*.tpc
+*.bsp
+*.tls
+*.tpc
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker
+.dockerignore
+
